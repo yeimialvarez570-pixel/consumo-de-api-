@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Rick & Morty - Personajes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            max-width: 450px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        button {
+            background-color: #2ecc71;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #27ae60;
+        }
+        .tarjeta {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .tarjeta img {
+            border-radius: 8px;
+            width: 150px;
+            height: 150px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🌌 Personajes de Rick & Morty</h1>
+    <button onclick="cargarPersonaje()">🔄 Cargar Personaje Aleatorio</button>
+
+    <div id="personaje" class="tarjeta">
+        <p>Haz clic en el botón para ver un personaje...</p>
+    </div>
+
+    <script>
+        function cargarPersonaje() {
+            const idAleatorio = Math.floor(Math.random() * 826) + 1;
+            const url = `https://rickandmortyapi.com/api/character/${idAleatorio}`;
+
+            fetch(url)
+                .then(respuesta => respuesta.json())
+                .then(datos => {
+                    const tarjeta = document.getElementById("personaje");
+                    tarjeta.innerHTML = `
+                        <h2>${datos.name}</h2>
+                        <img src="${datos.image}" alt="${datos.name}">
+                        <p><strong>Estado:</strong> ${datos.status}</p>
+                        <p><strong>Especie:</strong> ${datos.species}</p>
+                        <p><strong>Origen:</strong> ${datos.origin.name}</p>
+                    `;
+                })
+                .catch(error => {
+                    document.getElementById("personaje").innerHTML = 
+                        "<p style='color:red'>❌ Error, intenta de nuevo.</p>";
+                });
+        }
+    </script>
+    
+</body>
+</html>
+
+     
